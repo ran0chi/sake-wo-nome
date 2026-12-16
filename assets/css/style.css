@@ -280,40 +280,30 @@ main {
   );
 }
 
-.drink-label {
-  position: absolute;
-  z-index: 2;
-  font-size: 12px;
-  font-weight: 800;
-  color: #fff;
-  text-shadow: 0 2px 4px #000;
-  white-space: nowrap;
-}
-
 .drink-label-1 {
-  top: 18%;
-  right: 15%;
-  transform: rotate(35deg);
+  top: 46%;
+  left: 5%;
+  transform: translateY(-50%);
   color: #211a10;
   text-shadow: none;
 }
 
 .drink-label-2 {
-  bottom: 18%;
-  right: 14%;
-  transform: rotate(-35deg);
+  top: 27%;
+  left: 19%;
+  transform: translate(-50%, -50%);
 }
 
 .drink-label-3 {
-  bottom: 18%;
-  left: 15%;
-  transform: rotate(35deg);
+  top: 10%;
+  left: 46%;
+  transform: translate(-50%, -50%);
 }
 
 .drink-label-4 {
-  top: 18%;
-  left: 15%;
-  transform: rotate(-35deg);
+  top: 72%;
+  left: 69%;
+  transform: translate(-50%, -50%);
 }
 
 /* 結果表示 */
