@@ -172,7 +172,7 @@ $("drink-spin").addEventListener("click", async () => {
   outcomes.drink = selectedDrink;
 
   $("drink-result").textContent =
-    `今夜は「${selectedDrink}」！`;
+    `「${selectedDrink}」！`;
 
   setShareEnabled("drink-share", true);
 
