@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -5,191 +6,163 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#101014">
   <title>飲みの運命</title>
-  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/style.css?v=2">
 </head>
 <body>
+  <header class="site-header">
+    <a href="#home" class="logo">🍻 飲みの運命</a>
+    <span class="header-sub">今夜どうする？</span>
+  </header>
 
-<header class="site-header">
-  <a href="#home" class="logo">🍻 飲みの運命</a>
-  <span class="header-sub">今夜どうする？</span>
-</header>
-
-<main>
-
-  <!-- TOPページ -->
-  <section id="home" class="screen">
-    <div class="hero">
-      <p class="eyebrow">迷ったらルーレット！</p>
-      <h1>今夜のこと、<span>決めちゃおう。</span></h1>
-      <p>考えるのが面倒なときは運まかせ。</p>
-    </div>
-
-    <div class="menu">
-      <a href="#go" class="menu-card">
-        <span class="menu-number">01 🍻</span>
-        <h2>飲みに行く？行かない？</h2>
-        <p>今夜、家に帰るか。それとも飲みに行くか。</p>
-        <strong>ルーレットへ →</strong>
-      </a>
-
-      <a href="#drink" class="menu-card">
-        <span class="menu-number">02 🥂</span>
-        <h2>何を飲む？</h2>
-        <p>今夜のお酒をルーレットで決めよう。</p>
-        <strong>ルーレットへ →</strong>
-      </a>
-
-      <a href="#who" class="menu-card">
-        <span class="menu-number">03 🎯</span>
-        <h2>誰が飲む？</h2>
-        <p>参加者を入力して、飲む人を決めよう。</p>
-        <strong>ルーレットへ →</strong>
-      </a>
-    </div>
-
-    <p class="footnote">※ 飲酒は無理せず、自分のペースで。</p>
-  </section>
-
-
-  <!-- ルーレット1 -->
-  <section id="go" class="screen">
-    <button class="back-button" data-home>← TOPへ</button>
-
-    <div class="page-heading">
-      <p class="eyebrow">01　飲みに行く？</p>
-      <h1>今夜、<span>どうする？</span></h1>
-      <p>迷ってるなら回してみよう。</p>
-    </div>
-
-    <div class="roulette-panel">
-      <div class="wheel-container">
-        <div class="pointer"></div>
-
-        <div id="go-wheel" class="wheel go-wheel">
-          <span class="go-label go-label-top">飲みに行く</span>
-          <span class="go-label go-label-bottom">行かない</span>
-          <div class="wheel-center">GO</div>
-        </div>
+  <main>
+    <!-- TOPページ -->
+    <section id="home" class="screen">
+      <div class="hero">
+        <p class="eyebrow">迷ったらルーレット！</p>
+        <h1>今夜のこと、<span>決めちゃおう。</span></h1>
+        <p>考えるのが面倒なときは運まかせ。</p>
       </div>
 
-      <p id="go-result" class="result">結果はまだ出ていません。</p>
+      <div class="menu">
+        <a href="#go" class="menu-card">
+          <span class="menu-number">01 🍻</span>
+          <h2>飲みに行く？行かない？</h2>
+          <p>今夜、家に帰るか。それとも飲みに行くか。</p>
+          <strong>ルーレットへ →</strong>
+        </a>
 
-      <button id="go-spin" class="go-button">GO</button>
+        <a href="#drink" class="menu-card">
+          <span class="menu-number">02 🥂</span>
+          <h2>何を飲む？</h2>
+          <p>今夜のお酒をルーレットで決めよう。</p>
+          <strong>ルーレットへ →</strong>
+        </a>
 
-      <button id="go-share" class="share-button" disabled>
-        ストーリー用画像を作成・共有
-      </button>
-    </div>
-  </section>
-
-
-  <!-- ルーレット2 -->
-  <section id="drink" class="screen">
-    <button class="back-button" data-home>← TOPへ</button>
-
-    <div class="page-heading">
-      <p class="eyebrow">02　何を飲む？</p>
-      <h1>今夜のお酒は<span>どれ？</span></h1>
-      <p>飲みたいものが決まらないときに。</p>
-    </div>
-
-    <div class="roulette-panel">
-      <div class="wheel-container">
-        <div class="pointer"></div>
-
-        <div id="drink-wheel" class="wheel drink-wheel">
-          <span class="drink-label drink-label-1">シャンパン</span>
-          <span class="drink-label drink-label-2">アネホ</span>
-          <span class="drink-label drink-label-3">ハブ</span>
-          <span class="drink-label drink-label-4">鏡月</span>
-          <div class="wheel-center">GO</div>
-        </div>
+        <a href="#who" class="menu-card">
+          <span class="menu-number">03 🎯</span>
+          <h2>誰が飲む？</h2>
+          <p>参加者を入力して、飲む人を決めよう。</p>
+          <strong>ルーレットへ →</strong>
+        </a>
       </div>
 
-      <p id="drink-result" class="result">何が出るかな？</p>
+      <p class="footnote">※ 飲酒は無理せず、自分のペースで。</p>
+    </section>
 
-      <button id="drink-spin" class="go-button">GO</button>
+    <!-- ルーレット1 -->
+    <section id="go" class="screen">
+      <button class="back-button" data-home>← TOPへ</button>
 
-      <button id="drink-share" class="share-button" disabled>
-        ストーリー用画像を作成・共有
-      </button>
-    </div>
-  </section>
-
-
-  <!-- ルーレット3 -->
-  <section id="who" class="screen">
-    <button class="back-button" data-home>← TOPへ</button>
-
-    <div class="page-heading">
-      <p class="eyebrow">03　誰が飲む？</p>
-      <h1>飲む人を<span>決めよう。</span></h1>
-      <p>名前を入れて、あとはGO！</p>
-    </div>
-
-    <div class="roulette-panel participant-panel">
-
-      <!-- 参加者設定 -->
-      <div id="setup">
-        <label for="count" class="field-label">参加人数</label>
-
-        <select id="count">
-          <option value="2">2人</option>
-          <option value="3">3人</option>
-          <option value="4" selected>4人</option>
-          <option value="5">5人</option>
-          <option value="6">6人</option>
-          <option value="7">7人</option>
-          <option value="8">8人</option>
-          <option value="9">9人</option>
-          <option value="10">10人</option>
-          <option value="11">11人</option>
-          <option value="12">12人</option>
-        </select>
-
-        <div id="names" class="name-inputs"></div>
-
-        <button id="prepare" class="go-button">
-          ルーレットを作る
-        </button>
+      <div class="page-heading">
+        <p class="eyebrow">01　飲みに行く？</p>
+        <h1>今夜、<span>どうする？</span></h1>
+        <p>迷ってるなら回してみよう。</p>
       </div>
 
-
-      <!-- ルーレット本体 -->
-      <div id="game" class="hidden">
-
-        <div id="chips" class="participant-chips"></div>
-
-        <div class="wheel-container participant-wheel-container">
+      <div class="roulette-panel">
+        <div class="wheel-container">
           <div class="pointer"></div>
-
-          <div id="who-wheel" class="wheel who-wheel">
+          <div id="go-wheel" class="wheel go-wheel">
+            <span class="go-label go-label-top">飲みに行く</span>
+            <span class="go-label go-label-bottom">行かない</span>
             <div class="wheel-center">GO</div>
           </div>
         </div>
 
-        <p id="who-result" class="result">誰が当たるかな？</p>
-
-        <button id="who-spin" class="go-button">GO</button>
-
-        <button id="edit" class="text-button">
-          参加者を変更する
-        </button>
-
-        <button id="who-share" class="share-button" disabled>
+        <p id="go-result" class="result">結果はまだ出ていません。</p>
+        <button id="go-spin" class="go-button">GO</button>
+        <button id="go-share" class="share-button" disabled>
           ストーリー用画像を作成・共有
         </button>
-
       </div>
-    </div>
-  </section>
+    </section>
 
-</main>
+    <!-- ルーレット2 -->
+    <section id="drink" class="screen">
+      <button class="back-button" data-home>← TOPへ</button>
 
-<footer>
-  飲みの運命 · 今夜のことはルーレットにおまかせ
-</footer>
+      <div class="page-heading">
+        <p class="eyebrow">02　何を飲む？</p>
+        <h1>今夜のお酒は<span>どれ？</span></h1>
+        <p>飲みたいものが決まらないときに。</p>
+      </div>
 
-<script src="assets/js/app.js"></script>
+      <div class="roulette-panel">
+        <div class="wheel-container">
+          <div class="pointer"></div>
+          <div id="drink-wheel" class="wheel drink-wheel">
+            <span class="drink-label drink-label-1">シャ</span>
+            <span class="drink-label drink-label-2">アネホ</span>
+            <span class="drink-label drink-label-3">ハブ</span>
+            <span class="drink-label drink-label-4">鏡月</span>
+            <div class="wheel-center">GO</div>
+          </div>
+        </div>
+
+        <p id="drink-result" class="result">何が出るかな？</p>
+        <button id="drink-spin" class="go-button">GO</button>
+        <button id="drink-share" class="share-button" disabled>
+          ストーリー用画像を作成・共有
+        </button>
+      </div>
+    </section>
+
+    <!-- ルーレット3 -->
+    <section id="who" class="screen">
+      <button class="back-button" data-home>← TOPへ</button>
+
+      <div class="page-heading">
+        <p class="eyebrow">03　誰が飲む？</p>
+        <h1>飲む人を<span>決めよう。</span></h1>
+        <p>名前を入れて、あとはGO！</p>
+      </div>
+
+      <div class="roulette-panel participant-panel">
+        <div id="setup">
+          <label for="count" class="field-label">参加人数</label>
+          <select id="count">
+            <option value="2">2人</option>
+            <option value="3">3人</option>
+            <option value="4" selected>4人</option>
+            <option value="5">5人</option>
+            <option value="6">6人</option>
+            <option value="7">7人</option>
+            <option value="8">8人</option>
+            <option value="9">9人</option>
+            <option value="10">10人</option>
+            <option value="11">11人</option>
+            <option value="12">12人</option>
+          </select>
+
+          <div id="names" class="name-inputs"></div>
+          <button id="prepare" class="go-button">ルーレットを作る</button>
+        </div>
+
+        <div id="game" class="hidden">
+          <div id="chips" class="participant-chips"></div>
+
+          <div class="wheel-container participant-wheel-container">
+            <div class="pointer"></div>
+            <div id="who-wheel" class="wheel who-wheel">
+              <div class="wheel-center">GO</div>
+            </div>
+          </div>
+
+          <p id="who-result" class="result">誰が当たるかな？</p>
+          <button id="who-spin" class="go-button">GO</button>
+          <button id="edit" class="text-button">参加者を変更する</button>
+          <button id="who-share" class="share-button" disabled>
+            ストーリー用画像を作成・共有
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    飲みの運命 · 今夜のことはルーレットにおまかせ
+  </footer>
+
+  <script src="assets/js/app.js"></script>
 </body>
 </html>
