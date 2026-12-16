@@ -1,8 +1,195 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101014"><title>飲みの運命 | TONIGHT'S FATE</title><link rel="stylesheet" href="assets/css/style.css"></head><body><header><a href="#home">✦ TONIGHT'S FATE</a><small>YOUR NIGHT. YOUR FATE.</small></header><main>
-<section id="home" class="screen"><div class="hero"><small>THE NIGHT STARTS HERE</small><h1>今夜の運命を、<em>決めよう。</em></h1><p>迷ったら、運命に任せればいい。</p></div><div class="menu">
-<a href="#go"><b>01 / DECISION　🍻</b><h2>飲みに行くか迷っている人向け</h2><p>今夜、家に帰るか。それとも街へ出るか。</p><strong>運命を決める ↗</strong></a>
-<a href="#drink"><b>02 / DRINK　🥂</b><h2>何を飲むか決まらない人向け</h2><p>今夜の一杯を、ルーレットに委ねよう。</p><strong>酒を決める ↗</strong></a>
-<a href="#who"><b>03 / WHO'S NEXT　🎯</b><h2>誰が飲むか決めるヨ</h2><p>参加者を登録して、運命の一人を選出。</p><strong>飲む人を決める ↗</strong></a></div><p class="footnote">※ ルーレットはゲームです。飲酒は無理せず、自分のペースで。</p></section>
-<section id="go" class="screen"><button data-home>← TOPへ戻る</button><div class="heading"><small>01 / DECISION</small><h1>今夜、<em>どうする？</em></h1><p>運命のルーレットに、すべてを委ねよう。</p></div><div class="panel"><div class="wheelbox"><i></i><div id="go-wheel" class="wheel go-wheel"><span class="top">飲みに行く</span><span class="bottom">行かない</span><b>FATE</b></div></div><p id="go-result" class="result">運命はまだ決まっていない。</p><button id="go-spin" class="primary">運命を回す</button><button id="go-share" class="share" disabled>▧ ストーリー用画像を作成・共有</button></div></section>
-<section id="drink" class="screen"><button data-home>← TOPへ戻る</button><div class="heading"><small>02 / DRINK</small><h1>今夜の一杯は、<em>これだ。</em></h1><p>何を飲むか決められないなら、運命に聞いてみよう。</p></div><div class="panel"><div class="wheelbox"><i></i><div id="drink-wheel" class="wheel drink-wheel"><span class="dl d1">シャンパン</span><span class="dl d2">アネホ</span><span class="dl d3">ハブ</span><span class="dl d4">鏡月</span><b>DRINK</b></div></div><div class="odds"><span>シャンパン <b>1%</b></span><span>アネホ <b>15%</b></span><span>ハブ <b>15%</b></span><span>鏡月 <b>69%</b></span></div><p class="note">※ 上記の割合は見た目上の演出です。実際の抽選確率は各25%です。</p><p id="drink-result" class="result">今夜の一杯を決めよう。</p><button id="drink-spin" class="primary">何を飲むか決める</button><button id="drink-share" class="share" disabled>▧ ストーリー用画像を作成・共有</button></div></section>
-<section id="who" class="screen"><button data-home>← TOPへ戻る</button><div class="heading"><small>03 / WHO'S NEXT</small><h1>誰が飲むか、<em>決めよう。</em></h1><p>参加者を登録。あとは運命に任せるだけ。</p></div><div class="panel left"><div id="setup"><label>参加人数<select id="count"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option></select></label><div id="names" class="names"></div><button id="prepare" class="primary">抽選の準備をする</button></div><div id="game" class="hide"><div id="chips" class="chips"></div><div class="wheelbox smallwheel"><i></i><div id="who-wheel" class="wheel who-wheel"><b id="who-wheel-text">WHO?</b></div></div><p id="who-result" class="result">次に飲む人は誰だ。</p><button id="who-spin" class="primary">ルーレットを回す</button><button id="edit" class="plain">参加者を変更する</button><button id="who-share" class="share" disabled>▧ ストーリー用画像を作成・共有</button></div></div></section></main><footer>TONIGHT'S FATE　·　MAKE YOUR OWN NIGHT</footer><script src="assets/js/app.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101014">
+  <title>飲みの運命</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <a href="#home" class="logo">🍻 飲みの運命</a>
+  <span class="header-sub">今夜どうする？</span>
+</header>
+
+<main>
+
+  <!-- TOPページ -->
+  <section id="home" class="screen">
+    <div class="hero">
+      <p class="eyebrow">迷ったらルーレット！</p>
+      <h1>今夜のこと、<span>決めちゃおう。</span></h1>
+      <p>考えるのが面倒なときは運まかせ。</p>
+    </div>
+
+    <div class="menu">
+      <a href="#go" class="menu-card">
+        <span class="menu-number">01 🍻</span>
+        <h2>飲みに行く？行かない？</h2>
+        <p>今夜、家に帰るか。それとも飲みに行くか。</p>
+        <strong>ルーレットへ →</strong>
+      </a>
+
+      <a href="#drink" class="menu-card">
+        <span class="menu-number">02 🥂</span>
+        <h2>何を飲む？</h2>
+        <p>今夜のお酒をルーレットで決めよう。</p>
+        <strong>ルーレットへ →</strong>
+      </a>
+
+      <a href="#who" class="menu-card">
+        <span class="menu-number">03 🎯</span>
+        <h2>誰が飲む？</h2>
+        <p>参加者を入力して、飲む人を決めよう。</p>
+        <strong>ルーレットへ →</strong>
+      </a>
+    </div>
+
+    <p class="footnote">※ 飲酒は無理せず、自分のペースで。</p>
+  </section>
+
+
+  <!-- ルーレット1 -->
+  <section id="go" class="screen">
+    <button class="back-button" data-home>← TOPへ</button>
+
+    <div class="page-heading">
+      <p class="eyebrow">01　飲みに行く？</p>
+      <h1>今夜、<span>どうする？</span></h1>
+      <p>迷ってるなら回してみよう。</p>
+    </div>
+
+    <div class="roulette-panel">
+      <div class="wheel-container">
+        <div class="pointer"></div>
+
+        <div id="go-wheel" class="wheel go-wheel">
+          <span class="go-label go-label-top">飲みに行く</span>
+          <span class="go-label go-label-bottom">行かない</span>
+          <div class="wheel-center">GO</div>
+        </div>
+      </div>
+
+      <p id="go-result" class="result">結果はまだ出ていません。</p>
+
+      <button id="go-spin" class="go-button">GO</button>
+
+      <button id="go-share" class="share-button" disabled>
+        ストーリー用画像を作成・共有
+      </button>
+    </div>
+  </section>
+
+
+  <!-- ルーレット2 -->
+  <section id="drink" class="screen">
+    <button class="back-button" data-home>← TOPへ</button>
+
+    <div class="page-heading">
+      <p class="eyebrow">02　何を飲む？</p>
+      <h1>今夜のお酒は<span>どれ？</span></h1>
+      <p>飲みたいものが決まらないときに。</p>
+    </div>
+
+    <div class="roulette-panel">
+      <div class="wheel-container">
+        <div class="pointer"></div>
+
+        <div id="drink-wheel" class="wheel drink-wheel">
+          <span class="drink-label drink-label-1">シャンパン</span>
+          <span class="drink-label drink-label-2">アネホ</span>
+          <span class="drink-label drink-label-3">ハブ</span>
+          <span class="drink-label drink-label-4">鏡月</span>
+          <div class="wheel-center">GO</div>
+        </div>
+      </div>
+
+      <p id="drink-result" class="result">何が出るかな？</p>
+
+      <button id="drink-spin" class="go-button">GO</button>
+
+      <button id="drink-share" class="share-button" disabled>
+        ストーリー用画像を作成・共有
+      </button>
+    </div>
+  </section>
+
+
+  <!-- ルーレット3 -->
+  <section id="who" class="screen">
+    <button class="back-button" data-home>← TOPへ</button>
+
+    <div class="page-heading">
+      <p class="eyebrow">03　誰が飲む？</p>
+      <h1>飲む人を<span>決めよう。</span></h1>
+      <p>名前を入れて、あとはGO！</p>
+    </div>
+
+    <div class="roulette-panel participant-panel">
+
+      <!-- 参加者設定 -->
+      <div id="setup">
+        <label for="count" class="field-label">参加人数</label>
+
+        <select id="count">
+          <option value="2">2人</option>
+          <option value="3">3人</option>
+          <option value="4" selected>4人</option>
+          <option value="5">5人</option>
+          <option value="6">6人</option>
+          <option value="7">7人</option>
+          <option value="8">8人</option>
+          <option value="9">9人</option>
+          <option value="10">10人</option>
+          <option value="11">11人</option>
+          <option value="12">12人</option>
+        </select>
+
+        <div id="names" class="name-inputs"></div>
+
+        <button id="prepare" class="go-button">
+          ルーレットを作る
+        </button>
+      </div>
+
+
+      <!-- ルーレット本体 -->
+      <div id="game" class="hidden">
+
+        <div id="chips" class="participant-chips"></div>
+
+        <div class="wheel-container participant-wheel-container">
+          <div class="pointer"></div>
+
+          <div id="who-wheel" class="wheel who-wheel">
+            <div class="wheel-center">GO</div>
+          </div>
+        </div>
+
+        <p id="who-result" class="result">誰が当たるかな？</p>
+
+        <button id="who-spin" class="go-button">GO</button>
+
+        <button id="edit" class="text-button">
+          参加者を変更する
+        </button>
+
+        <button id="who-share" class="share-button" disabled>
+          ストーリー用画像を作成・共有
+        </button>
+
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  飲みの運命 · 今夜のことはルーレットにおまかせ
+</footer>
+
+<script src="assets/js/app.js"></script>
+</body>
+</html>
