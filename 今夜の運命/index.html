@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090b10">
+  <meta name="description" content="今夜、飲みに行くべきか。運命が決めます。">
+  <title>今夜の運命 | OFFICIAL DESTINY SYSTEM</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-icon">運</span><span>DESTINY DECISION SYSTEM</span></div>
+      <div class="live"><i></i> SYSTEM ONLINE</div>
+    </header>
+
+    <section class="hero">
+      <p class="eyebrow">THE NIGHT IS YOURS</p>
+      <h1>今夜の運命</h1>
+      <p class="subtitle">飲みに行くか、行かないか。<br><strong>その決断を、運命に委ねよう。</strong></p>
+    </section>
+
+    <section class="main-card">
+      <div class="card-top">
+        <span>OFFICIAL DESTINY DRAW</span>
+        <span id="draw-count">DRAW NO. 0001</span>
+      </div>
+
+      <div class="roulette-wrap">
+        <div class="pointer">▼</div>
+        <div id="roulette" class="roulette">
+          <div class="wheel-center">
+            <span class="center-small">TONIGHT'S</span>
+            <strong>DESTINY</strong>
+            <span class="center-star">✦</span>
+          </div>
+        </div>
+        <div class="wheel-shadow"></div>
+      </div>
+
+      <div class="choice-labels">
+        <span class="go">● 飲みに行く</span>
+        <span class="stay">● 行かない</span>
+      </div>
+
+      <p id="status" class="status" aria-live="polite">準備が整いました。運命の抽選を開始してください。</p>
+      <button id="spin-button" class="spin-button">
+        <span>運命を回す</span><b>↗</b>
+      </button>
+      <p class="disclaimer">※公平・公正・透明性の高い抽選システムを採用しています。</p>
+
+      <div id="result" class="result hidden" aria-live="assertive">
+        <div class="result-kicker">YOUR DESTINY HAS BEEN DECIDED</div>
+        <div class="result-title">飲みに行く</div>
+        <p id="result-message">おめでとうございます。今夜の予定が決定しました。</p>
+        <div class="result-actions">
+          <button id="again-button" class="gold-button">もう一度運命を確認</button>
+          <button id="certificate-button" class="plain-button">運命の証明書を保存</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="side-features">
+      <div class="section-heading">
+        <p class="eyebrow">ADDITIONAL DESTINY SERVICES</p>
+        <h2>運命を、より確かなものに。</h2>
+        <p>本来必要のない機能を、真剣にご用意しました。</p>
+      </div>
+
+      <div class="feature-grid">
+        <article class="feature-card">
+          <div class="feature-icon">⚖</div>
+          <h3>運命の再審査</h3>
+          <p>抽選結果に異議がある場合、専門機関が再審査します。</p>
+          <button class="feature-button" data-feature="review">再審査を申請</button>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon">🍸</div>
+          <h3>本日のラッキー酒</h3>
+          <p>星の巡りと独自の統計に基づき、今夜の一杯を選定。</p>
+          <button class="feature-button" data-feature="drink">ラッキー酒を占う</button>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon">📝</div>
+          <h3>言い訳生成機</h3>
+          <p>今夜出かけるための、もっともらしい説明を生成します。</p>
+          <button class="feature-button" data-feature="excuse">言い訳を生成</button>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon">🕒</div>
+          <h3>帰宅時刻予測</h3>
+          <p>高度な予測モデルにより、あなたの帰宅時刻を算出。</p>
+          <button class="feature-button" data-feature="return">帰宅時刻を予測</button>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon">🚪</div>
+          <h3>行かない理由診断</h3>
+          <p>行かない理由を入力すると、専門家が慎重に検討します。</p>
+          <textarea id="reason-input" rows="2" maxlength="120" placeholder="例：明日朝が早いから"></textarea>
+          <button class="feature-button" data-feature="reason">診断する</button>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon">📊</div>
+          <h3>今夜の経済効果</h3>
+          <p>あなたが街に出ることで生まれる、架空の経済効果。</p>
+          <button class="feature-button" data-feature="economy">試算する</button>
+        </article>
+      </div>
+    </section>
+
+    <footer>
+      <span>DESTINY DECISION SYSTEM © 2026</span>
+      <span>本サービスはジョークです。飲酒を推奨・強制するものではありません。</span>
+    </footer>
+  </main>
+
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-panel">
+      <button id="modal-close" class="modal-close" aria-label="閉じる">×</button>
+      <p class="eyebrow">OFFICIAL SYSTEM RESPONSE</p>
+      <h2 id="modal-title">審査結果</h2>
+      <p id="modal-text"></p>
+      <button id="modal-ok" class="gold-button">承知しました</button>
+    </div>
+  </div>
+
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
