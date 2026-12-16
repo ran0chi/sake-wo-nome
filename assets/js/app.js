@@ -1,3 +1,4 @@
+
 // ========================================
 // 共通処理
 // ========================================
@@ -51,7 +52,6 @@ function randomInt(max) {
 // ========================================
 
 function animateWheel(element, finalOffset = null) {
-
   return new Promise((resolve) => {
 
     // 前回の回転角度をリセット
@@ -61,7 +61,7 @@ function animateWheel(element, finalOffset = null) {
     // ブラウザにリセットを反映させる
     void element.offsetWidth;
 
-    // 最低8周、最大12周程度
+    // 最低8周、最大12周
     const rotations = 8 + randomInt(5);
 
     // 指定された停止角度があれば使用
@@ -72,20 +72,16 @@ function animateWheel(element, finalOffset = null) {
     const finalAngle = rotations * 360 + offset;
 
     requestAnimationFrame(() => {
-
       element.style.transition =
         "transform 4.2s cubic-bezier(.12,.72,.12,1)";
 
       element.style.transform =
         `rotate(${finalAngle}deg)`;
-
     });
 
     // 回転アニメーション終了後に次の処理へ
     setTimeout(resolve, 4350);
-
   });
-
 }
 
 
@@ -110,7 +106,6 @@ function setShareEnabled(id, enabled) {
 // ========================================
 
 $("go-spin").addEventListener("click", async () => {
-
   const button = $("go-spin");
 
   button.disabled = true;
@@ -118,7 +113,8 @@ $("go-spin").addEventListener("click", async () => {
 
   $("go-result").textContent = "抽選中…";
 
-  await animateWheel($("go-wheel"));
+  // 「飲みに行く」の区画中央を上の矢印に合わせる
+  await animateWheel($("go-wheel"), 0);
 
   // 結果は必ず飲みに行く
   outcomes.go = "飲みに行く";
@@ -128,7 +124,6 @@ $("go-spin").addEventListener("click", async () => {
   setShareEnabled("go-share", true);
 
   button.disabled = false;
-
 });
 
 
@@ -145,7 +140,6 @@ const drinks = [
 ];
 
 $("drink-spin").addEventListener("click", async () => {
-
   const button = $("drink-spin");
 
   button.disabled = true;
@@ -154,9 +148,26 @@ $("drink-spin").addEventListener("click", async () => {
   $("drink-result").textContent = "抽選中…";
 
   // 4種類から等確率で抽選
-  const selectedDrink = drinks[randomInt(drinks.length)];
+  const selectedIndex = randomInt(drinks.length);
+  const selectedDrink = drinks[selectedIndex];
 
-  await animateWheel($("drink-wheel"));
+  // 各区画の中央角度
+  // CSSの conic-gradient(from -90deg) に対応
+  const centerAngles = [
+    -88.2,  // シャンパン
+    -59.4,  // アネホ
+    -5.4,   // ハブ
+    145.8   // 鏡月
+  ];
+
+  // 当選区画の中央を上の矢印に合わせる
+  const stopAngle =
+    (360 - centerAngles[selectedIndex] + 360) % 360;
+
+  await animateWheel(
+    $("drink-wheel"),
+    stopAngle
+  );
 
   outcomes.drink = selectedDrink;
 
@@ -166,7 +177,6 @@ $("drink-spin").addEventListener("click", async () => {
   setShareEnabled("drink-share", true);
 
   button.disabled = false;
-
 });
 
 
@@ -198,9 +208,7 @@ const wheelColors = [
 // ----------------------------------------
 
 function escapeHTML(value) {
-
   return String(value).replace(/[&<>"']/g, (char) => {
-
     const entities = {
       "&": "&amp;",
       "<": "&lt;",
@@ -210,9 +218,7 @@ function escapeHTML(value) {
     };
 
     return entities[char];
-
   });
-
 }
 
 
@@ -221,13 +227,11 @@ function escapeHTML(value) {
 // ----------------------------------------
 
 function createNameFields() {
-
   const count = Number($("count").value);
 
   $("names").innerHTML = "";
 
   for (let i = 0; i < count; i++) {
-
     const input = document.createElement("input");
 
     input.type = "text";
@@ -241,9 +245,7 @@ function createNameFields() {
     input.placeholder = `${i + 1}人目の名前`;
 
     $("names").appendChild(input);
-
   }
-
 }
 
 $("count").addEventListener("change", createNameFields);
@@ -257,14 +259,12 @@ createNameFields();
 // ----------------------------------------
 
 function polarPoint(cx, cy, radius, degrees) {
-
   const radians = degrees * Math.PI / 180;
 
   return {
     x: cx + radius * Math.cos(radians),
     y: cy + radius * Math.sin(radians)
   };
-
 }
 
 
@@ -273,7 +273,6 @@ function polarPoint(cx, cy, radius, degrees) {
 // ----------------------------------------
 
 function createParticipantWheel(names) {
-
   const count = names.length;
   const anglePerPerson = 360 / count;
 
@@ -284,7 +283,6 @@ function createParticipantWheel(names) {
   `;
 
   names.forEach((name, index) => {
-
     const startAngle = -90 + index * anglePerPerson;
     const endAngle = startAngle + anglePerPerson;
 
@@ -356,7 +354,6 @@ function createParticipantWheel(names) {
         ${escapeHTML(name)}
       </text>
     `;
-
   });
 
   svg += "</svg>";
@@ -367,7 +364,6 @@ function createParticipantWheel(names) {
   `;
 
   $("who-wheel").innerHTML = svg;
-
 }
 
 
@@ -376,18 +372,15 @@ function createParticipantWheel(names) {
 // ----------------------------------------
 
 $("prepare").addEventListener("click", () => {
-
   const inputs = [
     ...$("names").querySelectorAll("input")
   ];
 
   players = inputs.map((input, index) => {
-
     const name = input.value.trim();
 
     // 空欄の場合だけ自動的に番号を割り当てる
     return name || `${index + 1}人目`;
-
   });
 
   // 設定画面を隠す
@@ -398,7 +391,6 @@ $("prepare").addEventListener("click", () => {
 
   // 参加者一覧を表示
   $("chips").innerHTML = players.map((name, index) => {
-
     const color = wheelColors[index % wheelColors.length];
 
     return `
@@ -410,7 +402,6 @@ $("prepare").addEventListener("click", () => {
         ${escapeHTML(name)}
       </span>
     `;
-
   }).join("");
 
   // 盤面を生成
@@ -421,7 +412,6 @@ $("prepare").addEventListener("click", () => {
   outcomes.who = null;
 
   setShareEnabled("who-share", false);
-
 });
 
 
@@ -430,11 +420,9 @@ $("prepare").addEventListener("click", () => {
 // ----------------------------------------
 
 $("edit").addEventListener("click", () => {
-
   $("game").classList.add("hidden");
 
   $("setup").classList.remove("hidden");
-
 });
 
 
@@ -443,7 +431,6 @@ $("edit").addEventListener("click", () => {
 // ----------------------------------------
 
 $("who-spin").addEventListener("click", async () => {
-
   const button = $("who-spin");
 
   button.disabled = true;
@@ -457,12 +444,13 @@ $("who-spin").addEventListener("click", async () => {
 
   const anglePerPerson = 360 / players.length;
 
-  // 当選者の区画中央が上の矢印に来る角度を計算
+  // 当選者の区画中央の角度
   const middleAngle =
     -90 + (winnerIndex + 0.5) * anglePerPerson;
 
+  // 当選者の区画中央を上の矢印に合わせる
   const stopAngle =
-    (360 - middleAngle + 360) % 360;
+    (270 - middleAngle + 360) % 360;
 
   await animateWheel(
     $("who-wheel"),
@@ -478,18 +466,15 @@ $("who-spin").addEventListener("click", async () => {
 
   // 当選者のチップを強調
   document.querySelectorAll(".participant-chip").forEach((chip, index) => {
-
     chip.classList.toggle(
       "winner",
       index === winnerIndex
     );
-
   });
 
   setShareEnabled("who-share", true);
 
   button.disabled = false;
-
 });
 
 
@@ -498,7 +483,6 @@ $("who-spin").addEventListener("click", async () => {
 // ========================================
 
 async function createStory(kind) {
-
   const result = outcomes[kind];
 
   if (!result) {
@@ -571,18 +555,12 @@ async function createStory(kind) {
   let line = "";
 
   for (const char of result) {
-
     if (ctx.measureText(line + char).width > 900) {
-
       lines.push(line);
       line = char;
-
     } else {
-
       line += char;
-
     }
-
   }
 
   if (line) {
@@ -590,12 +568,10 @@ async function createStory(kind) {
   }
 
   lines.forEach((text, index) => {
-
     const y =
       1050 + (index - (lines.length - 1) / 2) * 120;
 
     ctx.fillText(text, 540, y);
-
   });
 
   // 下部メッセージ
@@ -626,9 +602,7 @@ async function createStory(kind) {
     navigator.canShare({ files: [file] }) &&
     navigator.share
   ) {
-
     try {
-
       await navigator.share({
         files: [file],
         title: "飲みの運命",
@@ -638,14 +612,11 @@ async function createStory(kind) {
       return;
 
     } catch (error) {
-
       // ユーザーが共有をキャンセルした場合
       if (error.name === "AbortError") {
         return;
       }
-
     }
-
   }
 
   // 共有できない場合は画像を保存
@@ -665,7 +636,6 @@ async function createStory(kind) {
   alert(
     "画像を保存しました。Instagramのストーリーズから画像を選択してください。"
   );
-
 }
 
 
